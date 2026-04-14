@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drug Interaction — รพ.พังงา</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f0f4f8;
+  --white: #ffffff;
+  --surface2: #f8fafc;
+  --border: #e2e8f0;
+  --border2: #cbd5e1;
+  --major: #dc2626;
+  --major-bg: #fef2f2;
+  --major-mid: #fee2e2;
+  --major-border: #fca5a5;
+  --major-text: #991b1b;
+  --monitor: #d97706;
+  --monitor-bg: #fffbeb;
+  --monitor-mid: #fef3c7;
+  --monitor-border: #fcd34d;
+  --monitor-text: #92400e;
+  --accent: #2563eb;
+  --accent-bg: #eff6ff;
+  --accent-text: #1e40af;
+  --green: #16a34a;
+  --green-bg: #f0fdf4;
+  --text: #1e293b;
+  --text2: #475569;
+  --text3: #94a3b8;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 14px rgba(0,0,0,.09);
+  --sans: 'Sarabun', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.6; }
+
+/* HEADER */
+header { background: var(--white); border-bottom: 1.5px solid var(--border); position: sticky; top: 0; z-index: 200; box-shadow: var(--shadow-sm); }
+.header-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 1.5rem; height: 60px; gap: 1rem; }
+.logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.logo-pill { background: linear-gradient(135deg,#2563eb,#1d4ed8); color: white; border-radius: 10px; padding: 7px 10px; font-size: 20px; line-height: 1; box-shadow: 0 2px 8px rgba(37,99,235,.3); }
+.logo-txt h1 { font-size: .98rem; font-weight: 700; color: var(--text); }
+.logo-txt p { font-size: .68rem; color: var(--text3); font-family: var(--mono); margin-top: 1px; }
+.header-badges { display: flex; gap: 8px; }
+.hbadge { display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; font-size: .76rem; font-weight: 600; border: 1.5px solid; }
+.hbadge.major { background: var(--major-bg); border-color: var(--major-border); color: var(--major-text); }
+.hbadge.monitor { background: var(--monitor-bg); border-color: var(--monitor-border); color: var(--monitor-text); }
+.hbadge.total { background: var(--accent-bg); border-color: #bfdbfe; color: var(--accent-text); }
+.hbadge-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.hbadge.major .hbadge-dot { background: var(--major); }
+.hbadge.monitor .hbadge-dot { background: var(--monitor); }
+.hbadge.total .hbadge-dot { background: var(--accent); }
+
+/* HERO */
+.hero { background: linear-gradient(160deg,#1e3a8a 0%,#2563eb 60%,#3b82f6 100%); padding: 2.5rem 1.5rem 0; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content:''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255,255,255,.08) 0%, transparent 70%); pointer-events: none; }
+.hero-chips { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.chip { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); border-radius: 20px; padding: 5px 14px; font-size: .8rem; color: rgba(255,255,255,.9); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.chip svg { width: 14px; height: 14px; flex-shrink: 0; }
+.hero h2 { font-size: clamp(1.3rem,4vw,2rem); font-weight: 700; color: #fff; margin-bottom: .4rem; }
+.hero p { color: rgba(255,255,255,.78); font-size: .93rem; margin-bottom: 1.6rem; }
+
+/* SEARCH PANEL */
+.search-panel { max-width: 640px; margin: 0 auto; background: white; border-radius: 14px 14px 0 0; padding: 1rem 1rem 0; box-shadow: var(--shadow-md); }
+.search-inner { position: relative; }
+.search-inner input { width: 100%; padding: .82rem 2.8rem .82rem 2.8rem; border: 2px solid var(--border); border-radius: 10px; font-family: var(--sans); font-size: 1rem; color: var(--text); background: var(--surface2); outline: none; transition: border-color .2s, box-shadow .2s; }
+.search-inner input::placeholder { color: var(--text3); }
+.search-inner input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.12); background: white; }
+.si { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.cx { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: var(--border); border: none; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; display: none; align-items: center; justify-content: center; color: var(--text2); font-size: 11px; transition: background .15s; }
+.cx:hover { background: var(--border2); }
+.ftabs { display: flex; gap: 6px; padding: .75rem 0 0; overflow-x: auto; scrollbar-width: none; }
+.ftabs::-webkit-scrollbar { display: none; }
+.ftab { padding: 5px 13px; border-radius: 20px; border: 1.5px solid var(--border2); background: white; color: var(--text2); font-family: var(--sans); font-size: .8rem; font-weight: 500; cursor: pointer; white-space: nowrap; transition: all .15s; display: flex; align-items: center; gap: 5px; }
+.ftab:hover { border-color: var(--accent); color: var(--accent); }
+.ftab.active { border-color: var(--accent); background: var(--accent); color: white; }
+.ftab.active.fm { border-color: var(--major); background: var(--major); }
+.ftab.active.fmo { border-color: var(--monitor); background: var(--monitor); }
+
+/* MAIN */
+main { max-width: 1180px; margin: 0 auto; padding: 1.4rem 1.5rem 5rem; }
+.rbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 8px; }
+.rbar span { font-size: .8rem; color: var(--text3); font-family: var(--mono); }
+.rbar span b { color: var(--accent); }
+
+/* CARDS */
+.cgrid { display: grid; grid-template-columns: repeat(auto-fill,minmax(340px,1fr)); gap: 14px; }
+
+.dic { background: white; border: 1.5px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-sm); transition: box-shadow .2s, border-color .2s, transform .15s; cursor: pointer; overflow: hidden; }
+.dic:hover { box-shadow: var(--shadow-md); border-color: var(--border2); transform: translateY(-2px); }
+
+.ctop { display: flex; }
+.stripe { width: 5px; flex-shrink: 0; }
+.dic.major .stripe { background: var(--major); }
+.dic.monitor .stripe { background: var(--monitor); }
+.cbody { padding: 13px 13px 11px; flex: 1; min-width: 0; }
+.cheader { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+.dpair { flex: 1; min-width: 0; }
+.dpair .d1 { font-weight: 700; font-size: .9rem; color: var(--text); line-height: 1.3; }
+.dpair .d1s { font-size: .7rem; color: var(--text3); font-family: var(--mono); margin-top: 1px; }
+.prow { display: flex; align-items: center; gap: 6px; margin: 5px 0; }
+.pcirc { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; color: white; }
+.dic.major .pcirc { background: var(--major); }
+.dic.monitor .pcirc { background: var(--monitor); }
+.pline { height: 1px; flex: 1; background: var(--border); }
+.dpair .d2 { font-weight: 600; font-size: .86rem; color: var(--text2); line-height: 1.3; }
+.sbadge { flex-shrink: 0; padding: 4px 8px; border-radius: 7px; font-size: .69rem; font-weight: 700; display: flex; align-items: center; gap: 4px; font-family: var(--mono); align-self: flex-start; }
+.sbadge svg { width: 11px; height: 11px; }
+.sbadge.major { background: var(--major-bg); color: var(--major-text); border: 1px solid var(--major-border); }
+.sbadge.monitor { background: var(--monitor-bg); color: var(--monitor-text); border: 1px solid var(--monitor-border); }
+.ceff { background: var(--surface2); border-radius: 7px; padding: 8px 10px; font-size: .81rem; color: var(--text2); line-height: 1.55; margin-bottom: 8px; border-left: 3px solid; }
+.dic.major .ceff { border-left-color: var(--major-border); }
+.dic.monitor .ceff { border-left-color: var(--monitor-border); }
+.efflbl { font-size: .67rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; font-family: var(--mono); margin-bottom: 3px; }
+.dic.major .efflbl { color: var(--major); }
+.dic.monitor .efflbl { color: var(--monitor); }
+.cmgmt { display: flex; align-items: flex-start; gap: 6px; font-size: .81rem; line-height: 1.45; }
+.mico { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.mchip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 5px; font-size: .69rem; font-weight: 700; font-family: var(--mono); flex-shrink: 0; margin-top: 1px; }
+.mchip.avoid { background: var(--major-mid); color: var(--major-text); }
+.mchip.contra { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+.mchip.mon { background: var(--monitor-mid); color: var(--monitor-text); }
+.mchip.stop { background: #fde8d8; color: #9a3412; border: 1px solid #fdba74; }
+.mchip.adj { background: var(--green-bg); color: #15803d; border: 1px solid #86efac; }
+.mdet { color: var(--text2); font-size: .79rem; flex: 1; }
+
+/* expand */
+.cexp { display: none; border-top: 1px solid var(--border); padding: 10px 13px 11px; background: var(--accent-bg); }
+.cexp.open { display: block; }
+.exlbl { font-size: .67rem; font-weight: 700; color: var(--accent-text); letter-spacing: .5px; text-transform: uppercase; font-family: var(--mono); margin-bottom: 4px; }
+.cexp p { font-size: .84rem; color: #1e40af; line-height: 1.6; }
+
+/* no results */
+.nores { display: none; text-align: center; padding: 4rem 2rem; color: var(--text3); grid-column: 1/-1; }
+.nores.show { display: block; }
+.nores-ico { width: 60px; height: 60px; border-radius: 50%; background: white; border: 1.5px solid var(--border); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+
+/* legend */
+.legend { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 12px; }
+.lcard { background: white; border: 1.5px solid var(--border); border-radius: 14px; padding: 1rem 1.1rem; box-shadow: var(--shadow-sm); }
+.lcard h3 { font-size: .75rem; font-weight: 700; color: var(--text2); margin-bottom: .7rem; display: flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: .5px; font-family: var(--mono); }
+.lcard ul { list-style: none; }
+.lcard li { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: .8rem; }
+.lcard li:last-child { border-bottom: none; }
+.lcard .lk { font-weight: 600; color: var(--text); }
+.lcard .lv { color: var(--text3); font-size: .75rem; text-align: right; max-width: 55%; }
+
+mark { background: rgba(37,99,235,.13); color: #1e3a8a; border-radius: 2px; padding: 0 2px; }
+
+@media (max-width: 680px) {
+  .header-badges { display: none; }
+  .cgrid { grid-template-columns: 1fr; }
+  .hero { padding: 2rem 1rem 0; }
+  main { padding: 1.2rem 1rem 4rem; }
+}
+@keyframes cardIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.dic { animation: cardIn .22s ease both; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="11" width="18" height="10" rx="2" fill="white" opacity=".9"/>
+          <path d="M8 11V7a4 4 0 018 0v4" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M10 15h4M12 14v3" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="logo-txt">
+        <h1>Drug Interaction</h1>
+        <p>รพ.พังงา · ฉบับย่อ</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <div class="hbadge major"><div class="hbadge-dot"></div>MAJOR <span id="majorCount">—</span></div>
+      <div class="hbadge monitor"><div class="hbadge-dot"></div>เฝ้าระวัง <span id="monitorCount">—</span></div>
+      <div class="hbadge total"><div class="hbadge-dot"></div>รวม <span id="totalCount">—</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-chips">
+    <div class="chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Fatal Drug Interaction
+    </div>
+    <div class="chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      คู่ยาที่ต้องเฝ้าระวัง
+    </div>
+    <div class="chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+      แนวทางจัดการ
+    </div>
+  </div>
+  <h2>ตรวจสอบปฏิกิริยาระหว่างยา</h2>
+  <p>ข้อมูลโรงพยาบาลพังงา — ครอบคลุม Fatal DI &amp; คู่ยาที่ต้องเฝ้าระวัง</p>
+  <div class="search-panel">
+    <div class="search-inner">
+      <span class="si"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></span>
+      <input id="searchInput" type="text" placeholder="ค้นหายา เช่น Warfarin, Digoxin, Simvastatin..." autocomplete="off"/>
+      <button class="cx" id="clearBtn" onclick="clearSearch()">✕</button>
+    </div>
+    <div class="ftabs">
+      <button class="ftab active" onclick="setFilter('all',this)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        ทั้งหมด
+      </button>
+      <button class="ftab fm" onclick="setFilter('major',this)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        MAJOR เท่านั้น
+      </button>
+      <button class="ftab fmo" onclick="setFilter('monitor',this)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        เฝ้าระวัง
+      </button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="rbar">
+    <span>แสดง <b id="showCount">0</b> รายการ</span>
+    <span style="font-size:.73rem;color:var(--text3)">▸ คลิกการ์ดเพื่อดูรายละเอียด</span>
+  </div>
+  <div class="cgrid" id="cgrid">
+    <div class="nores" id="noResults">
+      <div class="nores-ico">🔍</div>
+      <p>ไม่พบยาที่ค้นหา</p>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="lcard">
+      <h3><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg> ระดับความรุนแรง</h3>
+      <ul>
+        <li><span class="lk">Major</span><span class="lv">life-threatening / permanent damage</span></li>
+        <li><span class="lk">Moderate</span><span class="lv">อาการเลวลง ต้องรักษาเพิ่ม</span></li>
+        <li><span class="lk">Minor</span><span class="lv">ผลที่เกิดขึ้นน้อยมาก</span></li>
+      </ul>
+    </div>
+    <div class="lcard">
+      <h3><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> หลักฐาน (Documentation)</h3>
+      <ul>
+        <li><span class="lk">Established</span><span class="lv">proven in controlled studies</span></li>
+        <li><span class="lk">Probable</span><span class="lv">likely, not proven clinically</span></li>
+        <li><span class="lk">Suspected</span><span class="lv">may occur, needs more study</span></li>
+        <li><span class="lk">Possible</span><span class="lv">could occur, limited data</span></li>
+      </ul>
+    </div>
+    <div class="lcard">
+      <h3><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ระยะเวลา &amp; การจัดการ</h3>
+      <ul>
+        <li><span class="lk">Rapid</span><span class="lv">ภายใน 24 ชั่วโมง</span></li>
+        <li><span class="lk">Delayed</span><span class="lv">หลายวัน–หลายสัปดาห์</span></li>
+      </ul>
+      <ul style="margin-top:8px">
+        <li><span class="mchip avoid">Avoid</span><span class="lv">ไม่แนะนำให้ใช้ร่วมกัน</span></li>
+        <li><span class="mchip contra">Contraindicated</span><span class="lv">ห้ามใช้เด็ดขาด</span></li>
+        <li><span class="mchip mon">Monitor</span><span class="lv">ใช้ได้ต้องติดตาม</span></li>
+        <li><span class="mchip stop">Auto Stop</span><span class="lv">หยุดยาทันที</span></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<script>
+const DATA = [
+  {l:'major',d1:'Nirmatrelvir/Ritonavir',d1s:'Paxlovid®',d2:'Alfuzosin',eff:'เพิ่มระดับ alfuzosin ในเลือด เสี่ยง severe hypotension',mg:'Avoid',mt:'ไม่แนะนำให้ใช้ร่วมกัน (Avoid the concurrent use)'},
+  {l:'major',d1:'Nirmatrelvir/Ritonavir',d1s:'Paxlovid®',d2:'Pethidine',eff:'เพิ่ม norpethidine เสี่ยงกดการหายใจรุนแรง ความผิดปกติระบบเลือด',mg:'Avoid',mt:'ไม่แนะนำให้ใช้ร่วมกัน (Avoid the concurrent use)'},
+  {l:'major',d1:'Nirmatrelvir/Ritonavir',d1s:'Paxlovid®',d2:'Amiodarone',eff:'เพิ่มระดับ amiodarone เสี่ยง arrhythmia',mg:'Avoid',mt:'ไม่แนะนำให้ใช้ร่วมกัน (Avoid the concurrent use)'},
+  {l:'major',d1:'Nirmatrelvir/Ritonavir',d1s:'Paxlovid®',d2:'Carbamazepine',eff:'ลดระดับ Nirmatrelvir/Ritonavir อาจเกิดการดื้อยาไวรัส',mg:'Avoid',mt:'ไม่แนะนำให้ใช้ร่วมกัน (Avoid the concurrent use)'},
+  {l:'major',d1:'Nirmatrelvir/Ritonavir',d1s:'Paxlovid®',d2:'Colchicine',eff:'เพิ่มระดับ colchicine ในผู้ป่วยตับ/ไตบกพร่อง เสี่ยง life-threatening',mg:'Contraindicated',mt:'ห้ามใช้ในผู้ป่วยที่มีการทำงานของตับและไตบกพร่อง'},
+  {l:'major',d1:'Nirmatrelvir/Ritonavir',d1s:'Paxlovid®',d2:'Rifampicin',eff:'ลดระดับ Nirmatrelvir/Ritonavir อาจเกิดการดื้อยาไวรัส',mg:'Avoid',mt:'ไม่แนะนำให้ใช้ร่วมกัน (Avoid the concurrent use)'},
+  {l:'major',d1:'Nirmatrelvir/Ritonavir',d1s:'Paxlovid®',d2:'Clozapine / Quetiapine',eff:'เพิ่มระดับยาในเลือด เสี่ยง coma, QTc prolongation, tachycardia, delirium',mg:'Avoid',mt:'ไม่แนะนำให้ใช้ร่วมกัน (Avoid the concurrent use)'},
+  {l:'major',d1:'Nirmatrelvir/Ritonavir',d1s:'Paxlovid®',d2:'Ergotamine',eff:'เพิ่มระดับ ergotamine เกิด ergot toxicity หลอดเลือดหดตัว ischemia',mg:'Avoid',mt:'ไม่แนะนำให้ใช้ร่วมกัน (Avoid the concurrent use)'},
+  {l:'major',d1:'Nirmatrelvir/Ritonavir',d1s:'Paxlovid®',d2:'Simvastatin',eff:'เพิ่มระดับ simvastatin เสี่ยง myopathy / rhabdomyolysis',mg:'Avoid',mt:'หยุด simvastatin อย่างน้อย 12 ชั่วโมงก่อนเริ่ม Paxlovid'},
+  {l:'major',d1:'Nirmatrelvir/Ritonavir',d1s:'Paxlovid®',d2:'Sildenafil (PAH)',eff:'เพิ่มระดับ sildenafil เสี่ยง hypotension, visual abnormalities, syncope',mg:'Avoid',mt:'ไม่แนะนำให้ใช้ร่วมกัน (Avoid the concurrent use)'},
+  {l:'major',d1:'Gentamicin / Streptomycin',d2:'Furosemide',eff:'เพิ่มความเสี่ยง Nephrotoxicity และ Ototoxicity',mg:'Auto Stop',mt:'ให้ Auto Stop ทันที'},
+  {l:'major',d1:'Thioridazine',d2:'Fluoxetine',eff:'เพิ่มระดับ Thioridazine เสี่ยง QT prolongation, torsades de pointes, cardiac arrest',mg:'Contraindicated',mt:'ห้ามใช้ร่วมกัน เสี่ยงเสียชีวิตจาก torsade de pointes'},
+  {l:'major',d1:'Carbamazepine',d2:'Erythromycin / Clarithromycin',eff:'Macrolides ยับยั้ง metabolism ของ Carbamazepine ระดับยาสูงขึ้น เป็นพิษ',mg:'Avoid',mt:'หลีกเลี่ยง หากจำเป็นติดตาม CBZ level สังเกต ataxia, nystagmus, diplopia, seizures'},
+  {l:'major',d1:'Carbamazepine / Phenytoin',d2:'Diltiazem / Verapamil',eff:'เพิ่มระดับ carbamazepine และ phenytoin มากกว่า 40%',mg:'Monitor',mt:'ติดตาม toxicity ของยากันชักภายใน 7 วัน monitor ความดันโลหิตอย่างใกล้ชิด'},
+  {l:'major',d1:'Fluoxetine',d2:'Chloroquine',eff:'เพิ่มความเสี่ยง QT prolongation, torsades de pointes, cardiac arrest',mg:'Avoid',mt:'ไม่แนะนำให้ใช้ร่วมกัน (concomitant use is not recommended)'},
+  {l:'major',d1:'Methotrexate',d2:'Amoxycillin',eff:'Penicillin ขัดขวาง tubular secretion ของ MTX เกิด methotrexate toxicity',mg:'Avoid',mt:'หลีกเลี่ยง หากจำเป็นลดขนาด MTX ติดตามระดับยา leucopenia, thrombocytopenia'},
+  {l:'major',d1:'Sildenafil',d2:'Organic nitrates',eff:'ทั้งคู่เพิ่ม cGMP ส่งผลให้เกิด excessive hypotension',mg:'Contraindicated',mt:'ห้ามใช้ร่วมกัน (contraindicated)'},
+  {l:'major',d1:'Simvastatin',d2:'Erythromycin / Clarithromycin',eff:'เพิ่มระดับ simvastatin มากกว่า 80 เท่า',mg:'Avoid',mt:'ไม่แนะนำให้ใช้ร่วมกัน (Avoid the concurrent use)'},
+  {l:'major',d1:'Simvastatin',d2:'Ritonavir / Indinavir / Lopinavir-ritonavir',eff:'เพิ่มระดับ simvastatin เสี่ยง myopathy / rhabdomyolysis',mg:'Avoid',mt:'ไม่แนะนำให้ใช้ร่วมกัน (Avoid the concurrent use)'},
+  {l:'major',d1:'Simvastatin',d2:'Ketoconazole / Itraconazole / Fluconazole',eff:'เพิ่มระดับ simvastatin (itraconazole > 200 เท่า) เสี่ยง rhabdomyolysis',mg:'Avoid',mt:'ไม่แนะนำให้ใช้ร่วมกัน (Avoid the concurrent use)'},
+  {l:'major',d1:'Atorvastatin',d2:'Itraconazole',eff:'เพิ่มระดับ atorvastatin มากกว่า 40 เท่า',mg:'Avoid',mt:'หลีกเลี่ยง หากจำเป็นติดตาม ALT ทุก 6 สัปดาห์ อาการปวดกล้ามเนื้อ'},
+  {l:'major',d1:'Digoxin',d2:'Itraconazole',eff:'เพิ่มระดับ digoxin 200–400%',mg:'Avoid',mt:'หลีกเลี่ยง หากจำเป็นติดตาม Digoxin level/toxicity หลัง 7–10 วัน'},
+  {l:'major',d1:'Digoxin',d2:'Amiodarone',eff:'เพิ่มระดับ digoxin มากกว่า 50%',mg:'Avoid',mt:'หลีกเลี่ยง หากจำเป็นติดตาม Digoxin level ภายใน 14 วัน'},
+  {l:'major',d1:'Warfarin',d2:'Fluconazole / Ketoconazole',eff:'ยับยั้ง metabolism ของ warfarin ผล anticoagulant สูงขึ้น เสี่ยง bleeding',mg:'Avoid',mt:'หลีกเลี่ยง หากจำเป็นติดตาม INR หลัง 3–5 วัน'},
+  {l:'major',d1:'Warfarin',d2:'Norfloxacin / Ofloxacin',eff:'เพิ่ม anticoagulant effect ของ warfarin',mg:'Monitor',mt:'เกิดปฏิกิริยาภายใน 2–16 วัน ติดตาม INR อย่างใกล้ชิด เลือก non-quinolone antibiotic'},
+  {l:'major',d1:'Ergot alkaloids',d2:'Erythromycin / Clarithromycin',eff:'Macrolide ลด hepatic metabolism ของ ergotamine เกิด acute ergotism, vasospasm, ischemia',mg:'Avoid',mt:'หลีกเลี่ยง หยุดตัวใดตัวหนึ่ง หรือเลือก antibiotic ตัวอื่น'},
+  {l:'major',d1:'Ergot alkaloids',d2:'Ketoconazole / Itraconazole / Fluconazole',eff:'เพิ่มความเสี่ยง ergotism หลอดเลือดหดตัว peripheral vasospasm, ischemia',mg:'Contraindicated',mt:'ไม่ควรให้ร่วมกัน'},
+  {l:'major',d1:'Ergot alkaloids',d2:'Ritonavir / Indinavir / Lopinavir-ritonavir',eff:'เพิ่มความเสี่ยง ergotism หลอดเลือดหดตัว peripheral vasospasm, ischemia',mg:'Contraindicated',mt:'ไม่ควรให้ร่วมกัน'},
+  {l:'major',d1:'Ergot alkaloids',d2:'Efavirenz',eff:'เพิ่มความเสี่ยง ergotism หลอดเลือดหดตัว peripheral vasospasm, ischemia',mg:'Contraindicated',mt:'ไม่ควรให้ร่วมกัน'},
+  {l:'monitor',d1:'Epinephrine',d2:'Propranolol',eff:'กระตุ้น alpha-receptor เพิ่ม BP เกิด bradycardia',mg:'Monitor',mt:'หยุด Propranolol ก่อน Epinephrine 3 วัน หรือไม่ใช้ร่วมกัน วัด vital signs'},
+  {l:'monitor',d1:'Digoxin',d2:'Furosemide / Spironolactone',eff:'ยาขับปัสสาวะเพิ่มการขับ K, Mg เพิ่มโอกาส digitalis-induced arrhythmias',mg:'Monitor',mt:'เฝ้าระวังภาวะ Electrolyte imbalance'},
+  {l:'monitor',d1:'Digoxin',d2:'Erythromycin / Clarithromycin / Roxithromycin / Azithromycin',eff:'ลดการขับ digoxin ระดับยาในเลือดเพิ่ม อาจเกิดพิษ',mg:'Monitor',mt:'ติดตามอาการพิษของ Digoxin พิจารณาลดขนาดยา'},
+  {l:'monitor',d1:'Digoxin',d2:'Diltiazem / Verapamil',eff:'เพิ่ม serum Digoxin levels เพิ่ม toxic of Digoxin',mg:'Monitor',mt:'ตรวจวัดระดับยา Digoxin ปรับขนาดยาให้เหมาะสม'},
+  {l:'monitor',d1:'Theophylline',d2:'Norfloxacin',eff:'ลด metabolism ของ Theophylline อาจเกิดพิษ (คลื่นไส้ อาเจียน ใจสั่น ชัก)',mg:'Monitor',mt:'ติดตาม Theophylline level ลดขนาด 20–40%'},
+  {l:'monitor',d1:'Theophylline',d2:'Erythromycin',eff:'ลด metabolism ของ Theophylline ระดับยาเพิ่ม ผล erythromycin ลดลง',mg:'Monitor',mt:'ติดตาม Theophylline level ปรับขนาด ติดตามผลการรักษา Erythromycin'},
+  {l:'monitor',d1:'Theophylline',d2:'Rifampicin',eff:'เพิ่ม metabolism ของ Theophylline ระดับยาลดลง ผลการรักษาลดลง',mg:'Monitor',mt:'ติดตาม Theophylline level ปรับขนาดยา'},
+  {l:'monitor',d1:'Theophylline',d2:'Propranolol',eff:'ต้านฤทธิ์กัน ลดการขับ Theophylline ทางไต อาจเกิดพิษ',mg:'Monitor',mt:'ติดตาม Theophylline level ปรับขนาด ติดตาม ADR ของ propranolol'},
+  {l:'monitor',d1:'Theophylline',d2:'Phenobarbital',eff:'Phenobarbital เพิ่ม metabolism ของ Theophylline ผลการรักษาลดลง',mg:'Monitor',mt:'ติดตาม Theophylline level ปรับขนาดยา'},
+  {l:'monitor',d1:'Rifampicin',d2:'Ritonavir',eff:'Rifampicin เพิ่ม metabolism ของ Ritonavir (CYP3A4) ระดับ Ritonavir ลดลง',mg:'Monitor',mt:'ติดตามการตอบสนองอย่างระมัดระวัง เพิ่มขนาด Ritonavir ถ้าจำเป็น'},
+  {l:'monitor',d1:'Warfarin',d2:'Amiodarone',eff:'ลดการกำจัด Warfarin ผล anticoagulant เพิ่ม INR สูงขึ้น',mg:'Monitor',mt:'ติดตาม anticoagulant parameters สัปดาห์ละครั้ง 1 เดือน (onset ~2 สัปดาห์)'},
+  {l:'monitor',d1:'Warfarin',d2:'Simvastatin',eff:'Simvastatin ยับยั้ง hepatic metabolism ของ Warfarin anticoagulant สูงขึ้น',mg:'Monitor',mt:'ติดตาม anticoagulant parameters เมื่อใช้ร่วมหรือหยุด Simvastatin'},
+  {l:'monitor',d1:'Warfarin',d2:'Trimethoprim-Sulfamethoxazole',eff:'TMP-SMX ยับยั้ง metabolism ของ S-warfarin ผล anticoagulant สูงขึ้น',mg:'Monitor',mt:'ติดตาม anticoagulant parameters ปรับขนาด Warfarin'},
+  {l:'monitor',d1:'Warfarin',d2:'Doxycycline / Tetracycline',eff:'Tetracyclines มีผลต่อ hemostasis เพิ่มฤทธิ์ Warfarin',mg:'Monitor',mt:'ติดตาม anticoagulant parameters ให้ถี่ขึ้น ปรับขนาด Warfarin'},
+  {l:'monitor',d1:'Warfarin',d2:'Metronidazole',eff:'Metronidazole ลด hepatic metabolism ของ S-Warfarin เสี่ยง hemorrhage',mg:'Monitor',mt:'ติดตาม anticoagulant parameters ปรับขนาด Warfarin'},
+  {l:'monitor',d1:'Warfarin',d2:'Ketoconazole / Fluconazole',eff:'ยับยั้ง metabolism ของ Warfarin ผล anticoagulant สูงขึ้น',mg:'Monitor',mt:'ติดตาม INR ทุก 2 วัน เมื่อใช้ร่วมหรือหยุดยา'},
+  {l:'monitor',d1:'Warfarin',d2:'Gemfibrozil',eff:'Gemfibrozil รบกวนการสร้าง coagulation factor เพิ่ม hypoprothrombinemic',mg:'Monitor',mt:'ติดตาม INR ให้ถี่ขึ้น ปรับขนาด Warfarin เมื่อเริ่มหรือหยุดยา'},
+  {l:'monitor',d1:'Warfarin',d2:'Erythromycin / Clarithromycin / Roxithromycin',eff:'Macrolides ลดการกำจัด Warfarin ผล anticoagulant สูงขึ้น',mg:'Monitor',mt:'ติดตาม anticoagulant parameters ปรับขนาด Warfarin เมื่อเริ่มหรือหยุด Macrolides'},
+  {l:'monitor',d1:'Warfarin',d2:'Phenobarbital',eff:'Barbiturates เพิ่ม metabolic clearance ของ Warfarin ผล anticoagulant ลดลง',mg:'Monitor',mt:'ปรับขนาด Warfarin หรือเปลี่ยนใช้ Benzodiazepine แทน'},
+  {l:'monitor',d1:'Warfarin',d2:'Propylthiouracil',eff:'เมื่อใช้ร่วมกันผล anticoagulant เปลี่ยนแปลง',mg:'Monitor',mt:'ติดตาม anticoagulant parameters สังเกตอาการทางคลินิกระหว่างใช้ร่วมกัน'},
+  {l:'monitor',d1:'Erythromycin',d2:'Fluoxetine',eff:'Erythromycin ยับยั้ง metabolism ของ Fluoxetine เกิด Serotonin syndrome (irritability, myoclonus)',mg:'Monitor',mt:'ปรับขนาด Fluoxetine เมื่อเริ่มหรือหยุดยา'},
+  {l:'monitor',d1:'Erythromycin',d2:'Digoxin',eff:'Macrolide ยับยั้ง renal tubular P-glycoprotein ของ Digoxin ระดับยาสูง เกิดพิษ (คงอยู่หลายสัปดาห์)',mg:'Monitor',mt:'ติดตามระดับยา Digoxin และอาการพิษ'},
+  {l:'monitor',d1:'Erythromycin',d2:'Carbamazepine',eff:'Erythromycin ยับยั้ง CYP3A4 ลดการขับ Carbamazepine เกิดพิษ',mg:'Avoid',mt:'หลีกเลี่ยง หากจำเป็นติดตาม CBZ level เลือก Azithromycin หรือ antibiotic กลุ่มอื่น'},
+  {l:'monitor',d1:'Erythromycin',d2:'Colchicine',eff:'Erythromycin เพิ่มระดับ Colchicine จนเกิดพิษ',mg:'Avoid',mt:'หลีกเลี่ยง หรือใช้การรักษาทางเลือกอื่น'},
+  {l:'monitor',d1:'Ketoconazole',d2:'Ranitidine',eff:'Ranitidine ลด bioavailability ของ Ketoconazole เพราะ gastric pH สูง',mg:'Monitor',mt:'พิจารณาหยุดตัวใดตัวหนึ่ง หรือเปลี่ยนใช้ fluconazole แทน'},
+  {l:'monitor',d1:'Simvastatin',d2:'Phenytoin',eff:'Phenytoin เพิ่ม metabolism ของ HMG-CoA reductase inhibitors ระดับ Simvastatin ลดลง',mg:'Monitor',mt:'ติดตามการตอบสนองทางคลินิก หรือเลือกใช้ Pravastatin แทน'},
+  {l:'monitor',d1:'Simvastatin',d2:'Gemfibrozil',eff:'เกิด severe myopathy / rhabdomyolysis เมื่อใช้ร่วมกัน',mg:'Monitor',mt:'หลีกเลี่ยงถ้าทำได้ หากจำเป็นติดตาม creatine kinase (CK) อย่างใกล้ชิด'},
+  {l:'monitor',d1:'Simvastatin',d2:'Diltiazem / Verapamil',eff:'เพิ่มระดับ simvastatin มากกว่า 400%',mg:'Avoid',mt:'หลีกเลี่ยง หากจำเป็นติดตาม ALT ทุก 6 สัปดาห์ อาการปวดกล้ามเนื้อ'},
+  {l:'monitor',d1:'Atorvastatin',d2:'Verapamil',eff:'เพิ่มระดับ atorvastatin มากกว่า 400%',mg:'Avoid',mt:'หลีกเลี่ยง หากจำเป็นติดตาม ALT ทุก 6 สัปดาห์ อาการปวดกล้ามเนื้อ'},
+  {l:'monitor',d1:'Amiodarone',d2:'Protease Inhibitors (Indinavir / Lopinavir-Ritonavir / Saquinavir)',eff:'Protease inhibitors ยับยั้ง metabolism ของ amiodarone ระดับยาสูง เสี่ยงพิษ (Delayed)',mg:'Contraindicated',mt:'ห้ามใช้ Ritonavir และ Nelfinavir ในผู้ป่วยที่ได้รับ amiodarone'},
+  {l:'monitor',d1:'TCAs (Amitriptyline / Imipramine / Nortriptyline)',d2:'Levofloxacin',eff:'เพิ่มความเสี่ยง life-threatening cardiac arrhythmias เช่น torsades de pointes (Delayed)',mg:'Avoid',mt:'หลีกเลี่ยงการใช้ levofloxacin ร่วมกับยากลุ่ม TCAs'},
+  {l:'monitor',d1:'Methotrexate',d2:'NSAIDs',eff:'Renal clearance ของ MTX ลดลง เสี่ยงพิษ MTX (Delayed)',mg:'Monitor',mt:'ติดตาม MTX level ให้ Leucovorin ร่วมกรณีใช้ยาระยะยาว'},
+  {l:'monitor',d1:'Methotrexate',d2:'Penicillins',eff:'Penicillin ลด MTX renal clearance เพิ่ม serum MTX (Delayed) พิษต่อไขกระดูก ตับ',mg:'Avoid',mt:'หลีกเลี่ยง ถ้าจำเป็นปรับลดขนาด MTX ติดตาม 2 ครั้ง/สัปดาห์ เพิ่มขนาด Leucovorin'},
+  {l:'monitor',d1:'Methotrexate',d2:'Sulfonamides',eff:'Anti-folate synergy ลด renal clearance ของ MTX เสี่ยง myelotoxicity, pancytopenia',mg:'Avoid',mt:'หลีกเลี่ยง เฝ้าระวังอาการพิษทางระบบโลหิต'},
+  {l:'monitor',d1:'Clopidogrel',d2:'Acetazolamide',eff:'สูญเสีย Electrolyte QT interval ยาวขึ้น เสี่ยง life-threatening cardiac arrhythmia (Delayed)',mg:'Contraindicated',mt:'เป็น contraindication ในการใช้ร่วมกัน'},
+  {l:'monitor',d1:'SSRIs (Fluoxetine / Sertraline)',d2:'Tramadol',eff:'เพิ่ม serotonergic effects อาจเกิด serotonin syndrome (Delayed)',mg:'Monitor',mt:'ติดตาม ADR ในผู้ป่วยอย่างใกล้ชิด'},
+];
+
+const MGMT = {
+  'Avoid':          {ico:'🚫', cls:'avoid'},
+  'Contraindicated':{ico:'⛔', cls:'contra'},
+  'Monitor':        {ico:'👁', cls:'mon'},
+  'Auto Stop':      {ico:'🛑', cls:'stop'},
+};
+
+let filt = 'all', search = '';
+
+function hi(t,q){
+  if(!q) return t;
+  return t.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi'),'<mark>$1</mark>');
+}
+
+function render(){
+  const q = search.toLowerCase().trim();
+  const grid = document.getElementById('cgrid');
+  grid.querySelectorAll('.dic').forEach(e=>e.remove());
+
+  const rows = DATA.filter(r => {
+    if(filt!=='all' && r.l!==filt) return false;
+    if(!q) return true;
+    return `${r.d1} ${r.d2} ${r.d1s||''} ${r.eff} ${r.mt}`.toLowerCase().includes(q);
+  });
+
+  document.getElementById('showCount').textContent = rows.length;
+  document.getElementById('noResults').classList.toggle('show', rows.length===0);
+
+  rows.forEach((r,i)=>{
+    const m = MGMT[r.mg]||{ico:'💊',cls:'adj'};
+    const isMaj = r.l==='major';
+    const c = document.createElement('div');
+    c.className = 'dic '+r.l;
+    c.style.animationDelay = (i*0.025)+'s';
+    c.onclick = ()=>{ const x=c.querySelector('.cexp'); x.classList.toggle('open'); };
+    c.innerHTML=`
+<div class="ctop">
+  <div class="stripe"></div>
+  <div class="cbody">
+    <div class="cheader">
+      <div class="dpair">
+        <div class="d1">${hi(r.d1,q)}</div>
+        ${r.d1s?`<div class="d1s">${hi(r.d1s,q)}</div>`:''}
+        <div class="prow"><div class="pline"></div><div class="pcirc">+</div><div class="pline"></div></div>
+        <div class="d2">${hi(r.d2,q)}</div>
+      </div>
+      <div class="sbadge ${r.l}">
+        ${isMaj
+          ?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:11px;height:11px"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
+          :`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:11px;height:11px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
+        }
+        ${isMaj?'MAJOR':'เฝ้าระวัง'}
+      </div>
+    </div>
+    <div class="ceff">
+      <div class="efflbl">ผลที่เกิดขึ้น</div>
+      ${hi(r.eff,q)}
+    </div>
+    <div class="cmgmt">
+      <span class="mico">${m.ico}</span>
+      <span class="mchip ${m.cls}">${r.mg}</span>
+      <span class="mdet">${hi(r.mt,q)}</span>
+    </div>
+  </div>
+</div>
+<div class="cexp">
+  <div class="exlbl">📋 แนวทางจัดการโดยละเอียด</div>
+  <p>${hi(r.mt,q)}</p>
+</div>`;
+    grid.appendChild(c);
+  });
+}
+
+function setFilter(f,b){
+  filt=f;
+  document.querySelectorAll('.ftab').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  render();
+}
+
+function clearSearch(){
+  document.getElementById('searchInput').value='';
+  search='';
+  document.getElementById('clearBtn').style.display='none';
+  render();
+}
+
+document.getElementById('searchInput').addEventListener('input',function(){
+  search=this.value;
+  document.getElementById('clearBtn').style.display=this.value?'flex':'none';
+  render();
+});
+
+const mj=DATA.filter(r=>r.l==='major').length;
+const mo=DATA.filter(r=>r.l==='monitor').length;
+document.getElementById('majorCount').textContent=mj;
+document.getElementById('monitorCount').textContent=mo;
+document.getElementById('totalCount').textContent=DATA.length;
+render();
+</script>
+</body>
+</html>
